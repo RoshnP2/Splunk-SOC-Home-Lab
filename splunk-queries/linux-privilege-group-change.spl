@@ -1,0 +1,6 @@
+index=main source="/var/log/auth.log" "add" "group" "sudo"
+| rex field=_raw "add '(?<username>[^']+)' to group '(?<group>[^']+)'"
+| where group="sudo"
+| stats count as privilege_changes by host username group
+| eval risk_level=if(privilege_changes >= 1, "High", "Low")
+| table host username group privilege_changes risk_level

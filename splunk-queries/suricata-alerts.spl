@@ -1,0 +1,6 @@
+index=main source="/var/log/suricata/eve.json"
+| spath
+| search event_type=alert
+| stats count as alert_count by alert.signature
+| sort -alert_count
+| head 10

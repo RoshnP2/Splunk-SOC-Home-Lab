@@ -1,0 +1,9 @@
+Add screenshots captured from your actual lab here.
+
+Suggested filenames:
+- soc-dashboard.png
+- splunk-detections.png
+- suricata-alerts.png
+- wireshark-ssh-traffic.png
+
+Redact credentials, tokens, public IP addresses, and other sensitive information before committing screenshots.
